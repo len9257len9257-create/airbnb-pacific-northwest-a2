@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+storybook-static/
+.env*
+*.log
+*.pem
+.DS_Store
+
