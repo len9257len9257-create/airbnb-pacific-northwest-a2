@@ -1,7 +1,7 @@
 @import '@fontsource-variable/inter/index.css';
 :root{
  --surface:#fff;--soft:#f7f7f7;--ink:#222;--muted:#6a6a6a;--line:#ddd;--subtle:#ebebeb;
- --brand:#ff385c;--action:#e00b52;--hover:#c50847;--shade:#00000026;--inverse:#fff;
+ --brand:#ff385c;--saved:#ff385c;--action:#e00b52;--hover:#c50847;--shade:#00000026;--inverse:#fff;
  --disabled:#b0b0b0;--radius:12px;--gutter:clamp(24px,5.5556vw,80px)
 }
 *{box-sizing:border-box}
@@ -55,8 +55,8 @@ h1{font-size:30px}h2{font-size:22px}strong,b{font-weight:650}
 .save.over{position:absolute;top:6px;right:6px;width:44px;height:44px;color:var(--inverse);z-index:2;padding:0}
 .save.over:focus-visible,.pic:focus-visible{outline:3px solid var(--inverse);outline-offset:-4px}
 .save.over svg{fill:#0005;filter:drop-shadow(0 1px 2px #0004)}
-.save:not(.wide).on svg{fill:var(--brand)}
-.save:not(.wide,.over).on svg{stroke:var(--brand)}
+.save:not(.wide).on svg{fill:var(--saved)}
+.save:not(.wide,.over).on svg{stroke:var(--saved)}
 .save:hover:not(:disabled) svg{transform:scale(1.09)}
 .flip,.viewer button{border-radius:50%;width:32px;height:32px;position:absolute;top:50%;transform:translateY(-50%);background:var(--surface);z-index:2;box-shadow:0 2px 6px var(--shade)}
 .flip{opacity:0;transition:opacity .18s}
@@ -101,6 +101,8 @@ h1{font-size:30px}h2{font-size:22px}strong,b{font-weight:650}
 .save.wide{width:100%;height:50px;font-size:16px;border-radius:8px;background:var(--action);color:var(--inverse);margin-top:23px}
 .save.wide:hover{background:var(--hover)}.save.wide.on{background:var(--ink)}.save.wide.on svg{fill:currentColor}
 .save.wide:disabled{background:var(--disabled)}
+.sort.inactive,.sort.inactive:hover{background:var(--soft);color:var(--muted);border-color:var(--subtle)}.sort.inactive select{cursor:not-allowed}
+.save.over:disabled svg{stroke:var(--disabled);fill:var(--soft)}
 .viewer{border:none;max-width:none;max-height:none;background:var(--ink);color:var(--inverse);width:100vw;height:100dvh}
 .viewer[open]{display:grid;place-content:center}
 .viewer img{object-fit:contain;width:85vw;height:80dvh}

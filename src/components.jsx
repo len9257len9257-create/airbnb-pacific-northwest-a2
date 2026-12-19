@@ -10,7 +10,7 @@ const categoryIcons=[LayoutGrid,TreePine,Waves,Trees,House,Shapes,MountainSnow]
 export function SaveButton({saved=false,disabled=false,onToggle,overPhoto=false,name='stay',wide=false}){
   const label=saved?'Saved':'Save'
   return <button type="button" className={['save',overPhoto?'over':'',wide?'wide':'',saved?'on':''].join(' ')}
-    aria-label={(saved?'Unsave ':'Save ')+name} aria-pressed={saved} disabled={disabled} onClick={onToggle}>
+    aria-label={wide?(saved?'Remove '+name+' from wishlist':'Save '+name+' to wishlist'):(saved?'Unsave ':'Save ')+name} aria-pressed={saved} disabled={disabled} onClick={onToggle}>
     <Heart size={overPhoto?25:19} strokeWidth={overPhoto?1.8:2}/>
     {!overPhoto&&<span>{wide?(saved?'Saved to wishlist':'Save to wishlist'):label}</span>}
   </button>
@@ -44,8 +44,8 @@ export function CategoryBar({selected=categories[0],onSelect}){
 export function ResultsBar({title='Stays in the Pacific Northwest',total=12,sort=sorts[0],onSort}){
   return <div className="results wrap"><h1 aria-live="polite">{title}</h1>
     <div className="order"><span className="total">{total+' '+(total===1?'stay':'stays')}</span>
-    <label className="sort"><ArrowUpDown size={16}/><span>{sort}</span><ChevronDown size={16}/>
-      <select aria-label="Sort stays" value={sort} onChange={e=>onSort(e.target.value)}>{sorts.map(s=><option key={s}>{s}</option>)}</select>
+    <label className={total<2?"sort inactive":"sort"}><ArrowUpDown size={16}/><span>{sort}</span><ChevronDown size={16}/>
+      <select disabled={total<2} aria-label="Sort stays" value={sort} onChange={e=>onSort(e.target.value)}>{sorts.map(s=><option key={s}>{s}</option>)}</select>
     </label></div>
   </div>
 }

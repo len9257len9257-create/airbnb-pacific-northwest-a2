@@ -10,3 +10,5 @@ export const OverPhoto = { args: {"overPhoto":true} }
 export const Disabled = { args: {"disabled":true} }
 export const Wide = { args: {"wide":true} }
 
+export const DisabledOverPhoto = { args: {overPhoto:true,disabled:true} }
+export const DisabledWide = { args: {wide:true,disabled:true} }
