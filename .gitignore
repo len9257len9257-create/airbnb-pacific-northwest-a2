@@ -7,3 +7,5 @@ storybook-static/
 *.pem
 .DS_Store
 
+make-design.mjs
+make-resume.mjs
